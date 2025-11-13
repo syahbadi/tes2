@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interact.AI - Premium Chatbot</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* --- VARIABEL WARNA (Royal Blue Background & Gold Accents) --- */
+        :root {
+            --main-bg-color: #004AAD; /* Background Utama Biru Royal */
+            --accent-color: #FFD700;  /* Warna Aksen Emas (untuk highlight) */
+            --text-on-dark-bg: #FFFFFF; /* Teks di atas background gelap */
+            --text-on-light-bg: #333333; /* Teks di atas background terang (kartu) */
+            --white: #FFFFFF;
+            --dark-footer: #002a50;   /* Biru lebih gelap untuk footer */
+            --font-family: 'Poppins', sans-serif;
+        }
+
+        /* RESET DAN DASAR */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family);
+            line-height: 1.6;
+            /* BACKGROUND UTAMA MENJADI BIRU ROYAL */
+            background-color: var(--main-bg-color);
+            color: var(--text-on-dark-bg); /* Teks default di body menjadi putih */
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-padding {
+            padding: 100px 0; 
+        }
+
+        /* Judul Section jadi Putih */
+        .section-title {
+            font-size: 2.8em;
+            font-weight: 700;
+            color: var(--text-on-dark-bg); 
+            text-align: center;
+            margin-bottom: 50px; 
+        }
+
+        /* Subtitle jadi Putih transparan */
+        .subtitle {
+            font-size: 1.15em;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.8);
+            margin: 0 auto 50px auto;
+            font-weight: 400;
+        }
+
+        /* --- HEADER & NAVIGATION --- */
+        .main-header {
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            transition: all 0.4s ease;
+            background-color: transparent; 
+        }
+
+        /* Saat discroll, header jadi Putih (kontras dan bersih) */
+        .main-header.scrolled {
+            background-color: var(--white);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+            padding: 15px 0;
+        }
+
+        .main-header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Logo Aksen Emas */
+        .logo {
+            font-size: 2em;
+            font-weight: 800;
+            color: var(--accent-color); 
+            text-decoration: none;
+        }
+
+        /* Link Navigasi Putih */
+        nav a {
+            color: var(--text-on-dark-bg);
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--accent-color); /* Hover jadi emas */
+        }
+
+        /* Perubahan Navigasi saat Scrolled (Header Putih) */
+        .main-header.scrolled nav a {
+            color: var(--text-on-light-bg); /* Balik jadi hitam saat background putih */
+        }
+        .main-header.scrolled nav a:hover {
+            color: var(--main-bg-color); /* Hover jadi biru */
+        }
+        .main-header.scrolled .logo {
+            color: var(--main-bg-color); /* Logo jadi biru saat scrolled */
+        }
+
+        /* --- HERO SECTION --- */
+        .hero-section {
+            background-color: var(--main-bg-color);
+            padding: 180px 0 100px 0; 
+            text-align: center;
+        }
+
+        .hero-section h1 {
+            font-size: 4em;
+            color: var(--text-on-dark-bg);
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+
+        /* Tombol Aksen EMAS */
+        .cta-button {
+            background-color: var(--accent-color);
+            color: var(--text-on-light-bg); /* Teks biru di tombol emas */
+            padding: 16px 35px;
+            text-decoration: none;
+            font-weight: 700;
+            border-radius: 50px; 
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .cta-button:hover {
+            background-color: var(--white); /* Hover jadi putih */
+            color: var(--text-on-light-bg);
+            transform: translateY(-2px);
+        }
+
+        /* --- FITUR SLIDER --- */
+        .slider-wrapper {
+            position: relative;
+            max-width: 100%;
+            margin: 0 auto;
+            overflow: hidden; 
+        }
+
+        .feature-slider-track {
+            display: flex;
+            transition: transform 0.5s ease-in-out; 
+            gap: 30px; 
+        }
+
+        /* KARTU FITUR (Putih di atas Biru background) */
+        .feature-item {
+            flex: 0 0 32%; 
+            min-width: 300px; 
+            padding: 30px;
+            border-radius: 10px;
+            background-color: var(--white); 
+            text-align: left;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2); 
+            border-top: 5px solid var(--accent-color); /* Border Emas */
+        }
+
+        /* Teks dalam kartu kembali gelap */
+        .feature-item h3 {
+            color: var(--text-on-light-bg); /* Judul dalam kartu warna biru */
+            margin-bottom: 10px;
+            font-size: 1.4em;
+            font-weight: 700;
+        }
+
+        .feature-item p {
+            color: var(--text-on-light-bg); /* Teks isi abu gelap */
+        }
+
+        /* Panah Slider */
+        .slider-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: var(--accent-color);
+            color: var(--main-bg-color); /* Teks di panah biru */
+            border: none;
+            padding: 15px 10px;
+            cursor: pointer;
+            z-index: 10;
+            font-size: 1.2em;
+            border-radius: 5px;
+            transition: opacity 0.3s ease;
+        }
+
+        .slider-arrow:hover {
+            background-color: var(--white); /* Hover jadi putih */
+            color: var(--main-bg-color);
+        }
+
+        .left-arrow {
+            left: 0;
+            border-top-left-radius: 0;
+            border-bottom-left-radius: 0;
+        }
+
+        .right-arrow {
+            right: 0;
+            border-top-right-radius: 0;
+            border-bottom-right-radius: 0;
+        }
+
+        .slider-dots {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .dot {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            margin: 0 5px;
+            background-color: rgba(255, 255, 255, 0.3); /* Dot putih transparan */
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .dot.active {
+            background-color: var(--accent-color); /* Dot aktif warna Emas */
+        }
+
+        /* --- STRATEGI SECTION --- */
+        .strategy-section {
+            background-color: var(--main-bg-color);
+            text-align: center;
+            padding: 80px 0 120px 0;
+        }
+
+        .strategy-grid {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .strategy-item {
+            padding: 30px 40px;
+            border-radius: 10px;
+            text-align: center;
+            flex-basis: 40%;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Box 80% Value (PUTIH) */
+        .value-content {
+            background-color: var(--white);
+            border: none;
+        }
+        .value-content h4, .value-content p {
+            color: var(--text-on-light-bg); /* Teks gelap di atas putih */
+        }
+        .value-content .percentage {
+            color: var(--text-on-light-bg); /* Persentase warna biru */
+        }
+
+        /* Box 20% Promotional (AKSEN EMAS) */
+        .promo-content {
+            background-color: var(--white);
+            color: var(--text-on-light-bg);
+        }
+
+        .strategy-item .percentage {
+            font-size: 3em;
+            font-weight: 800;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .promo-content .percentage, .promo-content h4, .promo-content p {
+            color: var(--text-on-light-bg); /* Teks biru di atas emas */
+            font-weight: 600;
+        }
+
+        /* TOMBOL DEMO STRATEGI (Aksen Emas) */
+        .strategy-cta {
+            margin-top: 70px;
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: var(--text-on-light-bg);
+        }
+        .strategy-cta:hover {
+            background-color: var(--white);
+            color: var(--text-on-light-bg);
+        }
+
+        /* --- FOOTER (Biru Sangat Gelap) --- */
+        .footer-section {
+            background-color: var(--dark-footer); 
+            color: var(--text-on-dark-bg);
+            padding: 60px 0 20px 0;
+            font-size: 0.9em;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 40px;
+            padding-bottom: 30px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-content h4 {
+            color: var(--accent-color); /* Judul footer Emas */
+            margin-bottom: 15px;
+            font-size: 1.1em;
+            font-weight: 600;
+        }
+
+        .footer-content a, .footer-content p {
+            color: #CCCCCC;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 8px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-content a:hover {
+            color: var(--accent-color);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            color: #889ab4;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 992px) {
+            .feature-item {
+                flex: 0 0 48%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-section h1 {
+                font-size: 3em;
+            }
+            .strategy-grid {
+                flex-direction: column;
+                align-items: center;
+            }
+            .strategy-item {
+                flex-basis: 80%;
+            }
+            .feature-item {
+                flex: 0 0 95%;
+                min-width: unset;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .main-header .container {
+                flex-direction: column;
+                text-align: center;
+            }
+            nav {
+                margin-top: 10px;
+            }
+            nav a {
+                margin: 0 10px;
+            }
+            .hero-section {
+                padding-top: 150px;
+            }
+            .hero-section h1 {
+                font-size: 2.5em;
+            }
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        /* --- MOBILE RESPONSIVE (Tambahan untuk Hamburger) --- */
+
+        /* Sembunyikan tombol menu di Desktop */
+        .menu-toggle {
+            display: none;
+            color: var(--accent-color);
+            font-size: 1.8em;
+            cursor: pointer;
+        }
+
+        /* Aturan untuk Layar HP (max-width 768px) */
+        @media (max-width: 768px) {
+            
+            /* 1. HEADER & NAVIGASI */
+            .menu-toggle {
+                display: block; /* Munculkan tombol menu di HP */
+            }
+
+            .nav-menu {
+                position: absolute;
+                top: 70px; /* Muncul di bawah header */
+                left: -100%; /* Sembunyi di kiri layar */
+                width: 100%;
+                background-color: var(--white); /* Background putih saat menu dibuka */
+                flex-direction: column;
+                text-align: center;
+                padding: 20px 0;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+                transition: 0.3s ease;
+            }
+
+            /* Class ini akan ditambahkan via JS saat tombol diklik */
+            .nav-menu.active {
+                left: 0; /* Geser menu ke tengah layar */
+            }
+
+            .nav-menu a {
+                display: block;
+                margin: 15px 0;
+                color: var(--main-bg-color); /* Teks jadi biru agar terbaca di bg putih */
+                font-size: 1.1em;
+            }
+
+            /* 2. HERO SECTION */
+            .hero-section {
+                padding-top: 140px; /* Kurangi jarak atas */
+                padding-bottom: 60px;
+            }
+
+            .hero-section h1 {
+                font-size: 2.2em; /* Kecilkan font judul utama */
+                line-height: 1.2;
+            }
+
+            .subtitle {
+                font-size: 1em;
+                padding: 0 10px;
+            }
+
+            /* 3. FITUR SLIDER */
+            .feature-item {
+                flex: 0 0 100%; /* 1 Item full width per slide */
+                min-width: 100%; 
+            }
+            
+            /* Sembunyikan panah slider di HP jika mengganggu, 
+               atau kecilkan ukurannya (opsional) */
+            .slider-arrow {
+                padding: 10px; 
+                font-size: 1em;
+            }
+
+            /* 4. STRATEGI SECTION */
+            .strategy-grid {
+                flex-direction: column; /* Tumpuk ke bawah */
+                gap: 30px;
+            }
+
+            .strategy-item {
+                flex-basis: 100%;
+                margin-bottom: 20px;
+            }
+            
+            /* Tombol Demo */
+            .strategy-cta {
+                width: 100%; /* Tombol full width */
+                padding: 15px 10px;
+                font-size: 0.9em;
+            }
+
+            /* 5. FOOTER */
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container">
+            <a href="#" class="logo">Interact.AI</a>
+            
+            <div class="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="#features" class="scroll-link">Fitur</a>
+                <a href="#strategy" class="scroll-link">Strategi</a>
+                <a href="#contact" class="scroll-link">Hubungi</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero-section">
+        <div class="container">
+            <h1>Tingkatkan Interaksi Web 10X Lipat</h1>
+            <p class="subtitle">Chatbot AI profesional yang menjual, mendidik, menghibur serta menciptakan interaksi yang bernilai (80% Value).</p>
+            <a href="#contact" class="cta-button scroll-link">Mulai Uji Coba Gratis</a>
+        </div>
+    </section>
+
+    <section id="features" class="section-padding">
+        <div class="container">
+            <h2 class="section-title">Mengapa Interact.AI Berbeda?</h2>
+            
+            <div class="slider-wrapper">
+                <button class="slider-arrow left-arrow"><i class="fas fa-chevron-left"></i></button>
+                <div class="feature-slider-track">
+                    
+                    <div class="feature-item">
+                        <h3>📚 Educational (30%)</h3>
+                        <p>Menjawab pertanyaan teknis, menyediakan tutorial mendalam, dan *insight* industri. Chatbot Anda menjadi sumber daya terpercaya.</p>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <h3>🎉 Entertaining (25%)</h3>
+                        <p>Merespon dengan humor yang sesuai, *fun facts*, atau merangkul tren. Membuat pengalaman *browsing* lebih menyenangkan dan personal.</p>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <h3>💫 Inspirational (25%)</h3>
+                        <p>Berbagi kisah sukses pelanggan (*case study*), *value* brand, dan mengelola Q&A. Membangun loyalitas dan koneksi emosional.</p>
+                    </div>
+
+                    <div class="feature-item">
+                        <h3>🛍️ Promotional (20%)</h3>
+                        <p>Menyajikan penawaran diskon (*Hard Sell*) atau menyoroti manfaat utama (*Soft Sell*) di momen interaksi yang paling tepat.</p>
+                    </div>
+                    
+                    <div class="feature-item">
+                        <h3>📈 Data & Analytics</h3>
+                        <p>Pantau performa chatbot Anda dengan dashboard analitik. Pahami apa yang dicari pelanggan dan tingkatkan efektivitas konten.</p>
+                    </div>
+
+                    <div class="feature-item">
+                        <h3>⚙️ Integrasi Mudah</h3>
+                        <p>Integrasikan chatbot kami ke website Anda dalam hitungan menit. Kompatibel dengan platform website populer.</p>
+                    </div>
+
+                </div>
+                <button class="slider-arrow right-arrow"><i class="fas fa-chevron-right"></i></button>
+            </div>
+            <div class="slider-dots"></div> 
+        </div>
+    </section>
+    
+    <section id="strategy" class="strategy-section section-padding">
+        <div class="container">
+            <h2 class="section-title">Strategi Konten yang Menjual</h2>
+            <p class="subtitle" style="max-width: 800px;">Kami menjamin rasio 80% Value (Edukasi, Hiburan, Komunitas) dan 20% Promosi agar interaksi terasa alami.</p>
+            
+            <div class="strategy-grid">
+                <div class="strategy-item value-content">
+                    <span class="percentage">80%</span>
+                    <h4>VALUE CONTENT</h4>
+                    <p>📚 Edukasi (30%), 🎉 Hiburan (25%), 💫 Inspirasi (15%), 👥 Komunitas (10%)</p>
+                </div>
+                <div class="strategy-item promo-content">
+                    <span class="percentage">20%</span>
+                    <h4>PROMOTIONAL</h4>
+                    <p>🎁 Soft Sell (10%), 💥 Hard Sell (10%)</p>
+                </div>
+            </div>
+            
+            <a href="#contact" class="cta-button scroll-link strategy-cta">Jadwalkan Demo Gratis (Hubungi Sekarang)</a>
+        </div>
+    </section>
+
+    <footer id="contact" class="footer-section">
+        <div class="container footer-content">
+            
+            <div class="contact-info">
+                <h4>Hubungi Kami (adicom)</h4>
+                <p>Adi Array</p>
+                <p>📞 0821-1147-6069</p>
+                <p>📧 adiarray@gmail.com</p>
+                <a href="https://adiarray.com" target="_blank">🌐 adiarray.com</a>
+            </div>
+
+            <div class="market-links">
+                <h4>Marketplace</h4>
+                <a href="https://shopee.co.id/12345" target="_blank">🛒 Shopee/12345</a>
+                <a href="https://tokopedia.com/12346" target="_blank">🛒 Tokopedia/12346</a>
+            </div>
+
+            <div class="address-map">
+                <h4>Lokasi Kami</h4>
+                <p>Jl. Raya Lenteng Agung No. 52, Jakarta Selatan, 12640</p>
+                <a href="https://www.google.com/maps/search/?api=1&query=-6.35517029174503,106.81155372764869" target="_blank">📍 Lihat di Google Maps</a>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+             © 2025 Interact.AI. By adicom.
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            // --- 1. STICKY HEADER FUNCTIONALITY ---
+            const header = document.querySelector('.main-header');
+            
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+
+            // --- 2. SMOOTH SCROLL FOR ALL INTERNAL LINKS ---
+            document.querySelectorAll('a.scroll-link, nav a').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    if (this.getAttribute('href').startsWith('#') && this.getAttribute('href').length > 1) {
+                        e.preventDefault();
+                        
+                        const targetId = this.getAttribute('href');
+                        const targetElement = document.querySelector(targetId);
+                        
+                        if (targetElement) {
+                            window.scrollTo({
+                                top: targetElement.offsetTop - (header.offsetHeight || 80), 
+                                behavior: 'smooth'
+                            });
+                        }
+                    }
+                });
+            });
+
+            // --- MOBILE MENU TOGGLE (BARU) ---
+            const menuToggle = document.querySelector('.menu-toggle');
+            const navMenu = document.querySelector('.nav-menu');
+
+            if (menuToggle) {
+                menuToggle.addEventListener('click', () => {
+                    navMenu.classList.toggle('active');
+                    
+                    // Ubah icon dari Bars (garis 3) ke Times (X)
+                    const icon = menuToggle.querySelector('i');
+                    if (navMenu.classList.contains('active')) {
+                        icon.classList.remove('fa-bars');
+                        icon.classList.add('fa-times');
+                    } else {
+                        icon.classList.remove('fa-times');
+                        icon.classList.add('fa-bars');
+                    }
+                });
+            }
+
+            // Tutup menu otomatis saat link diklik
+            document.querySelectorAll('.nav-menu a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navMenu.classList.remove('active');
+                    const icon = menuToggle.querySelector('i');
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                });
+            });
+
+            
+
+            // --- 3. FEATURE SLIDER FUNCTIONALITY ---
+            const sliderTrack = document.querySelector('.feature-slider-track');
+            const featureItems = document.querySelectorAll('.feature-item');
+            const leftArrow = document.querySelector('.left-arrow');
+            const rightArrow = document.querySelector('.right-arrow');
+            const sliderDotsContainer = document.querySelector('.slider-dots');
+
+            let currentIndex = 0;
+            let itemsPerView = 3; // Default untuk desktop
+            let totalItems = featureItems.length;
+
+            // Function untuk memperbarui itemsPerView berdasarkan lebar layar
+            function updateItemsPerView() {
+                if (window.innerWidth <= 768) {
+                    itemsPerView = 1;
+                } else if (window.innerWidth <= 992) {
+                    itemsPerView = 2;
+                } else {
+                    itemsPerView = 3;
+                }
+                updateSliderPosition(); // Sesuaikan posisi slider setelah perubahan
+                createDots(); // Perbarui dots juga
+            }
+
+            // Function untuk membuat/memperbarui indikator titik (dots)
+            function createDots() {
+                sliderDotsContainer.innerHTML = ''; // Bersihkan dots yang lama
+                const totalSlides = Math.ceil(totalItems / itemsPerView);
+                for (let i = 0; i < totalSlides; i++) {
+                    const dot = document.createElement('span');
+                    dot.classList.add('dot');
+                    if (i === Math.floor(currentIndex / itemsPerView)) {
+                        dot.classList.add('active');
+                    }
+                    dot.addEventListener('click', () => {
+                        currentIndex = i * itemsPerView;
+                        updateSliderPosition();
+                        updateDots();
+                    });
+                    sliderDotsContainer.appendChild(dot);
+                }
+            }
+
+            // Function untuk memperbarui posisi slider
+            function updateSliderPosition() {
+                // Pastikan currentIndex tidak melebihi batas
+                const maxIndex = totalItems - itemsPerView;
+                if (currentIndex > maxIndex) {
+                    currentIndex = maxIndex > 0 ? maxIndex : 0; // Pastikan currentIndex tidak negatif
+                }
+                if (currentIndex < 0) {
+                    currentIndex = 0;
+                }
+
+                // Hati-hati: Lebar item + gap (30px). Item width/32% perlu dihitung ulang.
+                // Karena kita menggunakan flex-basis, kita akan mengandalkan perhitungan lebar item
+                const itemWidth = featureItems[0].offsetWidth + 30; 
+                // Di sini, kita akan mengasumsikan itemWidth per item adalah benar (termasuk gap)
+                // Kita geser sejumlah itemWidth yang terlihat (itemsPerView)
+                
+                // Kalkulasi yang lebih aman untuk transform:
+                // Hitung lebar total yang digeser dibagi dengan jumlah item di view.
+                const totalShift = currentIndex * itemWidth / itemsPerView; 
+                
+                sliderTrack.style.transform = `translateX(-${totalShift}px)`;
+                updateDots();
+            }
+
+            // Function untuk memperbarui status aktif dot
+            function updateDots() {
+                const dots = document.querySelectorAll('.dot');
+                dots.forEach((dot, index) => {
+                    dot.classList.remove('active');
+                    if (index === Math.floor(currentIndex / itemsPerView)) {
+                        dot.classList.add('active');
+                    }
+                });
+            }
+
+            // Event listener untuk panah kanan
+            rightArrow.addEventListener('click', () => {
+                const maxSlideIndex = Math.ceil(totalItems / itemsPerView) - 1;
+                const currentSlide = Math.floor(currentIndex / itemsPerView);
+                
+                if (currentSlide < maxSlideIndex) {
+                    currentIndex += itemsPerView;
+                    updateSliderPosition();
+                } else {
+                    // Kembali ke awal jika sudah di akhir
+                    currentIndex = 0; 
+                    updateSliderPosition();
+                }
+            });
+
+            // Event listener untuk panah kiri
+            leftArrow.addEventListener('click', () => {
+                const currentSlide = Math.floor(currentIndex / itemsPerView);
+
+                if (currentSlide > 0) {
+                    currentIndex -= itemsPerView;
+                    updateSliderPosition();
+                } else {
+                    // Pergi ke akhir jika sudah di awal
+                    currentIndex = (Math.ceil(totalItems / itemsPerView) - 1) * itemsPerView;
+                    // Pastikan currentIndex tidak melebihi batas total item
+                    if (currentIndex >= totalItems) {
+                        currentIndex = Math.max(0, totalItems - itemsPerView);
+                    }
+                    updateSliderPosition();
+                }
+            });
+
+            // Inisialisasi slider saat DOM dimuat dan saat jendela diubah ukurannya
+            updateItemsPerView();
+            window.addEventListener('resize', updateItemsPerView);
+            createDots(); // Panggil pertama kali untuk membuat dots
+        });
+    </script>
+</body>
+</html>
